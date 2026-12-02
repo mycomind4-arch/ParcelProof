@@ -7,10 +7,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && npm run verify:pages-headers",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "verify:pages-headers": "node scripts/verify-pages-headers.mjs",
     "check": "npm test && npm run build"
   },
   "engines": {
