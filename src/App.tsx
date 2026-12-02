@@ -179,8 +179,8 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <aside className={`sidebar ${showMobileNav ? 'mobile-open' : ''}`}>
-        <div className="brand"><ShieldCheck size={26} /><span>ParcelProof</span><button className="icon-button mobile-only" onClick={() => setShowMobileNav(false)}><X size={18} /></button></div>
+      <aside id="primary-navigation" className={`sidebar ${showMobileNav ? 'mobile-open' : ''}`}>
+        <div className="brand"><ShieldCheck size={26} /><span>ParcelProof</span><button className="icon-button mobile-only" onClick={() => setShowMobileNav(false)} aria-label="Close navigation"><X size={18} /></button></div>
         <div className="project-switcher">
           <span>ACTIVE FILE</span>
           <select value={project.id} onChange={(e) => { setActiveId(e.target.value); setView('overview') }}>
@@ -201,7 +201,7 @@ export default function App() {
 
       <main className="workspace">
         <header className="topbar">
-          <button className="icon-button mobile-only" onClick={() => setShowMobileNav(true)}><Menu size={20} /></button>
+          <button className="icon-button mobile-only" onClick={() => setShowMobileNav(true)} aria-label="Open navigation" aria-expanded={showMobileNav} aria-controls="primary-navigation"><Menu size={20} /></button>
           <div><span className="breadcrumb">PARCEL REVIEW / {view.replace('-', ' ').toUpperCase()}</span><h1>{project.name}</h1></div>
           <div className="top-actions"><span className="save-state"><Save size={14} /> {saved ? 'Saved locally' : 'Saving…'}</span><button className="button secondary compact" onClick={() => { downloadText(filenameFor(project, 'json'), JSON.stringify(project, null, 2), 'application/json') }}><Download size={16} /> Export</button></div>
         </header>
